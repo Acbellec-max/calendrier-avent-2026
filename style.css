@@ -1,0 +1,172 @@
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(
+        to bottom,
+        #0d1b2a,
+        #1b263b,
+        #415a77
+    );
+    min-height:100vh;
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:30px 20px;
+}
+
+h1{
+    margin-bottom:15px;
+    font-size:2rem;
+}
+
+#countdown{
+    color:#ffd166;
+    font-size:1.1rem;
+}
+
+.calendar{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
+    gap:15px;
+    padding:25px;
+    max-width:1000px;
+    margin:auto;
+}
+
+.case{
+    aspect-ratio:1;
+    background:#d4af37;
+    color:#0d1b2a;
+    border-radius:15px;
+    border:3px solid #f4e4a6;
+    font-size:1.4rem;
+    font-weight:bold;
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    transition:0.3s;
+}
+
+.case:hover{
+    transform:scale(1.05);
+}
+
+.case.locked{
+    background:#555;
+    color:#ccc;
+    cursor:not-allowed;
+}
+
+.case.opened{
+    background:#2ecc71;
+    color:white;
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.8);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+    z-index:999;
+}
+
+.hidden{
+    display:none;
+}
+
+.modal-content{
+    background:white;
+    color:#222;
+    width:100%;
+    max-width:800px;
+    max-height:90vh;
+
+    overflow:auto;
+
+    border-radius:20px;
+    padding:25px;
+
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:20px;
+    top:10px;
+
+    font-size:2rem;
+    cursor:pointer;
+}
+
+.modal-content img{
+    max-width:100%;
+    border-radius:10px;
+    margin:15px 0;
+}
+
+.tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.tab-btn{
+    border:none;
+    background:#0d1b2a;
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.tab-btn.active{
+    background:#d4af37;
+    color:black;
+}
+
+.tab-content{
+    display:none;
+}
+
+.tab-content.active{
+    display:block;
+}
+
+iframe{
+    max-width:100%;
+    border:none;
+}
+
+audio{
+    width:100%;
+    margin-top:15px;
+}
+
+@media(max-width:600px){
+
+    .calendar{
+        grid-template-columns:
+        repeat(3,1fr);
+    }
+
+    h1{
+        font-size:1.5rem;
+    }
+
+}
