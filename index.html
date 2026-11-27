@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calendrier de l'Avent</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+
+<meta name="theme-color" content="#0d1b2a">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🎄 Calendrier de l'Avent 🎄</h1>
+
+<p id="countdown"></p>
+
+</header>
+
+<main>
+
+<div id="calendar" class="calendar"></div>
+
+</main>
+
+<div id="modal" class="modal hidden">
+
+<div class="modal-content">
+
+<span id="closeModal" class="close">&times;</span>
+
+<div id="modalBody"></div>
+
+</div>
+
+</div>
+
+<script src="contenus.js"></script>
+<script src="script.js"></script>
+
+<script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./service-worker.js');
+}
+</script>
+
+</body>
+</html>
