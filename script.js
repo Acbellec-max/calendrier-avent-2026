@@ -1,0 +1,189 @@
+const calendrier = document.getElementById("calendar");
+const modal = document.getElementById("modal");
+const modalBody = document.getElementById("modalBody");
+const closeModal = document.getElementById("closeModal");
+
+function formaterDate(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString("fr-FR");
+}
+
+function ouvrirCase(caseData){
+
+    modalBody.innerHTML = "";
+
+    const titre = document.createElement("h2");
+    titre.textContent = caseData.titre;
+
+    modalBody.appendChild(titre);
+
+    if(caseData.onglets.length === 1){
+
+        const bloc = document.createElement("div");
+        bloc.innerHTML = caseData.onglets[0].contenu;
+
+        modalBody.appendChild(bloc);
+
+    } else {
+
+        const tabs = document.createElement("div");
+        tabs.className = "tabs";
+
+        const contenuGlobal = document.createElement("div");
+
+        caseData.onglets.forEach((onglet,index)=>{
+
+            const btn = document.createElement("button");
+
+            btn.className = "tab-btn";
+            btn.textContent = onglet.titre;
+
+            const contenu = document.createElement("div");
+
+            contenu.className = "tab-content";
+            contenu.innerHTML = onglet.contenu;
+
+            if(index===0){
+                btn.classList.add("active");
+                contenu.classList.add("active");
+            }
+
+            btn.addEventListener("click",()=>{
+
+                document
+                    .querySelectorAll(".tab-btn")
+                    .forEach(b=>b.classList.remove("active"));
+
+                document
+                    .querySelectorAll(".tab-content")
+                    .forEach(c=>c.classList.remove("active"));
+
+                btn.classList.add("active");
+                contenu.classList.add("active");
+            });
+
+            tabs.appendChild(btn);
+            contenuGlobal.appendChild(contenu);
+
+        });
+
+        modalBody.appendChild(tabs);
+        modalBody.appendChild(contenuGlobal);
+    }
+
+    modal.classList.remove("hidden");
+
+    localStorage.setItem(
+        "case_" + caseData.numero,
+        "ouverte"
+    );
+
+    actualiserCases();
+}
+
+function actualiserCases(){
+
+    calendrier.innerHTML="";
+
+    const aujourdHui = new Date();
+
+    aujourdHui.setHours(0,0,0,0);
+
+    casesCalendrier.forEach(caseData=>{
+
+        const bouton = document.createElement("button");
+
+        bouton.className = "case";
+        bouton.textContent = caseData.numero;
+
+        const dateCase = new Date(caseData.date);
+
+        if(dateCase > aujourdHui){
+
+            bouton.classList.add("locked");
+
+            bouton.innerHTML = "🔒";
+
+            bouton.addEventListener("click",()=>{
+
+                alert(
+                    "Cette surprise sera disponible le "
+                    + formaterDate(caseData.date)
+                );
+
+            });
+
+        } else {
+
+            if(
+                localStorage.getItem(
+                    "case_" + caseData.numero
+                ) === "ouverte"
+            ){
+                bouton.classList.add("opened");
+            }
+
+            bouton.addEventListener(
+                "click",
+                ()=>ouvrirCase(caseData)
+            );
+        }
+
+        calendrier.appendChild(bouton);
+
+    });
+
+}
+
+closeModal.addEventListener("click",()=>{
+
+    modal.classList.add("hidden");
+
+});
+
+window.addEventListener("click",(e)=>{
+
+    if(e.target===modal){
+
+        modal.classList.add("hidden");
+
+    }
+
+});
+
+function afficherCompteARebours(){
+
+    const compteur =
+        document.getElementById("countdown");
+
+    const noel =
+        new Date("2026-12-25");
+
+    const aujourdHui =
+        new Date();
+
+    const diff =
+        Math.ceil(
+            (noel-aujourdHui)
+            /(1000*60*60*24)
+        );
+
+    if(diff>0){
+
+        compteur.textContent=
+        "🎁 Plus que "
+        + diff
+        + " jour(s) avant Noël";
+
+    }
+    else{
+
+        compteur.textContent=
+        "🎄 Joyeux Noël !";
+
+    }
+
+}
+
+afficherCompteARebours();
+actualiserCases();
