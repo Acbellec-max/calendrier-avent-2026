@@ -1,4 +1,4 @@
-const CACHE_NAME = "calendrier-avent-v1";
+const CACHE_NAME = "calendrier-avent-v2";
 
 const urlsToCache = [
   "./",
