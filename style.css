@@ -170,3 +170,38 @@ audio{
     }
 
 }
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,0.9) 1px, transparent 2px),
+        radial-gradient(circle, rgba(255,215,0,0.8) 1px, transparent 2px),
+        radial-gradient(circle, rgba(255,255,255,0.7) 1px, transparent 2px);
+
+    background-size:
+        200px 200px,
+        300px 300px,
+        400px 400px;
+
+    background-position:
+        20px 30px,
+        100px 180px,
+        250px 90px;
+
+    animation: scintillement 6s infinite alternate;
+
+    z-index:-1;
+}
+
+@keyframes scintillement{
+    from{
+        opacity:0.4;
+    }
+    to{
+    opacity:1;
+    transform:scale(1.02);
+}
+}
