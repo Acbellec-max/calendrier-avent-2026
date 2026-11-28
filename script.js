@@ -193,7 +193,7 @@ function afficherCompteARebours(){
     if(diff > 1){
 
     compteur.textContent =
-    "🎁 Le calendrier commence dans "
+    "⭐ Le calendrier commence dans "
     + diff +
     " jours";
 
@@ -201,13 +201,13 @@ function afficherCompteARebours(){
 else if(diff === 1){
 
     compteur.textContent =
-    "🎁 Le calendrier commence demain !";
+    "⭐ Le calendrier commence demain !";
 
 }
     else{
 
         compteur.textContent =
-        "🎄 Une nouvelle surprise est disponible !";
+        "⭐ Une nouvelle surprise est disponible !";
 
     }
 
