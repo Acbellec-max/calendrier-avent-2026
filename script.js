@@ -117,27 +117,10 @@ ordreAffichage.forEach(numero => {
 
     bouton.innerHTML = `
 <div style="
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-height:100%;
-">
-
-<div style="
-font-size:0.9rem;
-margin-bottom:4px;
-">
-🔒
-</div>
-
-<div style="
 font-size:2.2rem;
 font-weight:bold;
 ">
 ${caseData.numero}
-</div>
-
 </div>
 `;
 
