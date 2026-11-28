@@ -193,7 +193,7 @@ function afficherCompteARebours(){
     aujourdHui.setHours(0,0,0,0);
 
     const diff =
-        Math.ceil(
+        Math.round(
             (debutCalendrier - aujourdHui)
             /(1000*60*60*24)
         );
