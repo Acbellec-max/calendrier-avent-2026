@@ -89,7 +89,16 @@ function actualiserCases(){
 
     aujourdHui.setHours(0,0,0,0);
 
-    casesCalendrier.forEach(caseData=>{
+    const ordreAffichage = [
+    14, 3, 21, 7, 25, 1, 18, 10, 27,
+    5, 16, 2, 23, 12, 8, 20, 4, 26,
+    11, 17, 6, 24, 9, 22, 13, 19, 15
+];
+
+ordreAffichage.forEach(numero => {
+
+    const caseData =
+        casesCalendrier.find(c => c.numero === numero);
 
         const bouton = document.createElement("button");
 
