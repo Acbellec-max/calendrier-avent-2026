@@ -94,15 +94,43 @@ function actualiserCases(){
         const bouton = document.createElement("button");
 
         bouton.className = "case";
-        bouton.textContent = caseData.numero;
+        bouton.innerHTML = `
+    <div style="font-size:1.7rem;">
+        ${caseData.numero}
+    </div>
+`;
 
         const dateCase = new Date(caseData.date);
 
         if(dateCase > aujourdHui){
 
-            bouton.classList.add("locked");
+    bouton.classList.add("locked");
 
-            bouton.innerHTML = "🔒";
+    bouton.innerHTML = `
+<div style="
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+height:100%;
+">
+
+<div style="
+font-size:0.9rem;
+margin-bottom:4px;
+">
+🔒
+</div>
+
+<div style="
+font-size:1.8rem;
+font-weight:bold;
+">
+${caseData.numero}
+</div>
+
+</div>
+`;
 
             bouton.addEventListener("click",()=>{
 
