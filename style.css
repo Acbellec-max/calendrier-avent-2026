@@ -62,9 +62,9 @@ h1{
 }
 
 .case.locked{
-    background:#555;
-    color:#ccc;
-    cursor:not-allowed;
+    background:#1f3556;
+    color:white;
+    cursor:pointer;
 }
 
 .case.opened{
