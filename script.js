@@ -123,7 +123,7 @@ margin-bottom:4px;
 </div>
 
 <div style="
-font-size:1.8rem;
+font-size:2.2rem;
 font-weight:bold;
 ">
 ${caseData.numero}
@@ -198,14 +198,20 @@ function afficherCompteARebours(){
             /(1000*60*60*24)
         );
 
-    if(diff > 0){
+    if(diff > 1){
 
-        compteur.textContent =
-        "🎁 Le calendrier commence dans "
-        + diff +
-        " jour(s)";
+    compteur.textContent =
+    "🎁 Le calendrier commence dans "
+    + diff +
+    " jours";
 
-    }
+}
+else if(diff === 1){
+
+    compteur.textContent =
+    "🎁 Le calendrier commence demain !";
+
+}
     else{
 
         compteur.textContent =
