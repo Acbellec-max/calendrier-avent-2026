@@ -156,30 +156,32 @@ function afficherCompteARebours(){
     const compteur =
         document.getElementById("countdown");
 
-    const noel =
-        new Date("2026-12-25");
+    const debutCalendrier =
+        new Date("2026-11-29");
 
     const aujourdHui =
         new Date();
 
+    aujourdHui.setHours(0,0,0,0);
+
     const diff =
         Math.ceil(
-            (noel-aujourdHui)
+            (debutCalendrier - aujourdHui)
             /(1000*60*60*24)
         );
 
-    if(diff>0){
+    if(diff > 0){
 
-        compteur.textContent=
-        "🎁 Plus que "
-        + diff
-        + " jour(s) avant Noël";
+        compteur.textContent =
+        "🎁 Le calendrier commence dans "
+        + diff +
+        " jour(s)";
 
     }
     else{
 
-        compteur.textContent=
-        "🎄 Joyeux Noël !";
+        compteur.textContent =
+        "🎄 Une nouvelle surprise est disponible !";
 
     }
 
