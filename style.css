@@ -33,11 +33,11 @@ h1{
 
 .calendar{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
+    grid-template-columns:repeat(9,90px);
+    grid-template-rows:repeat(7,90px);
     gap:15px;
+    justify-content:center;
     padding:25px;
-    max-width:1000px;
-    margin:auto;
 }
 
 .case{
