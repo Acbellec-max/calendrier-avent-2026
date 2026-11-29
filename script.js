@@ -190,13 +190,7 @@ ${caseData.numero}
             );
         }
 
-    bouton.style.position = "absolute";
-
-bouton.style.left =
-    positions[caseData.numero].left + "px";
-
-bouton.style.top =
-    positions[caseData.numero].top + "px";
+    
     
         calendrier.appendChild(bouton);
 
