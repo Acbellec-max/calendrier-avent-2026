@@ -110,6 +110,7 @@ ordreAffichage.forEach(numero => {
 `;
 
         const dateCase = new Date(caseData.date);
+dateCase.setHours(0,0,0,0);
 
         if(dateCase > aujourdHui){
 
