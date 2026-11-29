@@ -1,4 +1,42 @@
 const calendrier = document.getElementById("calendar");
+const emplacementCases = {
+    15:{col:5,row:1},
+
+    3:{col:4,row:2},
+    24:{col:6,row:2},
+
+    14:{col:3,row:3},
+    21:{col:4,row:3},
+    1:{col:5,row:3},
+    25:{col:6,row:3},
+
+    5:{col:1,row:4},
+    16:{col:3,row:4},
+    12:{col:5,row:4},
+    18:{col:7,row:4},
+    10:{col:9,row:4},
+
+    2:{col:3,row:5},
+    23:{col:4,row:5},
+    20:{col:7,row:5},
+
+    11:{col:2,row:6},
+    17:{col:4,row:6},
+    22:{col:6,row:6},
+    26:{col:8,row:6},
+
+    6:{col:3,row:7},
+    13:{col:6,row:7},
+
+    19:{col:3,row:8},
+    27:{col:7,row:8},
+
+    9:{col:5,row:9},
+
+    4:{col:2,row:5},
+    7:{col:7,row:2},
+    8:{col:5,row:6}
+};
 const modal = document.getElementById("modal");
 const modalBody = document.getElementById("modalBody");
 const closeModal = document.getElementById("closeModal");
@@ -150,7 +188,17 @@ ${caseData.numero}
             );
         }
 
-    
+    const position =
+    emplacementCases[caseData.numero];
+
+if(position){
+
+    bouton.style.gridColumn =
+        position.col;
+
+    bouton.style.gridRow =
+        position.row;
+}
     
         calendrier.appendChild(bouton);
 
