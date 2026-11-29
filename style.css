@@ -32,12 +32,10 @@ h1{
 }
 
 .calendar{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
-    gap:15px;
-    padding:25px;
-    max-width:1000px;
-    margin:auto;
+    position:relative;
+    width:900px;
+    height:700px;
+    margin:40px auto;
 }
 
 .case{
