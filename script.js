@@ -81,6 +81,46 @@ function ouvrirCase(caseData){
     actualiserCases();
 }
 
+const positions = {
+
+1:{top:250,left:420},
+
+2:{top:330,left:360},
+3:{top:120,left:280},
+4:{top:430,left:420},
+5:{top:250,left:120},
+
+6:{top:520,left:320},
+7:{top:120,left:560},
+8:{top:330,left:520},
+9:{top:600,left:420},
+
+10:{top:250,left:720},
+11:{top:430,left:200},
+12:{top:250,left:360},
+
+13:{top:520,left:520},
+14:{top:180,left:180},
+15:{top:600,left:580},
+
+16:{top:250,left:260},
+17:{top:430,left:300},
+18:{top:250,left:560},
+
+19:{top:520,left:620},
+20:{top:330,left:620},
+21:{top:180,left:320},
+
+22:{top:520,left:220},
+23:{top:330,left:260},
+24:{top:430,left:520},
+
+25:{top:180,left:660},
+26:{top:430,left:650},
+27:{top:180,left:480}
+
+};
+
 function actualiserCases(){
 
     calendrier.innerHTML="";
@@ -150,6 +190,14 @@ ${caseData.numero}
             );
         }
 
+    bouton.style.position = "absolute";
+
+bouton.style.left =
+    positions[caseData.numero].left + "px";
+
+bouton.style.top =
+    positions[caseData.numero].top + "px";
+    
         calendrier.appendChild(bouton);
 
     });
