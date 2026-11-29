@@ -71,6 +71,15 @@ h1{
     background:#d4af37;
     color:#0d1b2a;
 }
+.case.etoile{
+    background:#fff3b0;
+    color:#0d1b2a;
+}
+
+.case.lumiere{
+    background:#d9c27a;
+    color:#0d1b2a;
+}
 
 .modal{
     position:fixed;
