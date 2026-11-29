@@ -1,6 +1,6 @@
 const calendrier = document.getElementById("calendar");
 const emplacementCases = {
-    15:{col:5,row:2},
+    15:{col:5,row:1},
 
     3:{col:4,row:2},
     24:{col:6,row:2},
